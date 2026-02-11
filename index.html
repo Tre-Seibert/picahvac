@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PICA HVAC | Heating, Cooling &amp; Plumbing | Scranton, PA</title>
+  <meta name="description" content="PICA HVAC provides expert heating, cooling, plumbing and air conditioning services in Scranton, PA. 24/7 emergency service available. Licensed &amp; Certified PA #PA091929.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2240;
+      --blue-700: #153264;
+      --blue-600: #1b4d8f;
+      --blue-500: #2563eb;
+      --blue-400: #60a5fa;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --orange-400: #fb923c;
+      --orange-100: #ffedd5;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: var(--blue-900);
+      color: var(--white);
+      padding: 8px 0;
+      font-size: 0.8125rem;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-bar a {
+      color: var(--blue-400);
+      transition: color var(--transition);
+    }
+    .top-bar a:hover { color: var(--orange-400); }
+    .top-bar-left { display: flex; align-items: center; gap: 16px; }
+    .top-bar-right { display: flex; align-items: center; gap: 16px; }
+    .top-bar i { margin-right: 4px; }
+
+    /* ===== HEADER / NAV ===== */
+    .header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow var(--transition);
+    }
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.625rem;
+      color: var(--blue-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.25rem;
+    }
+    .logo span { color: var(--orange-500); }
+
+    .nav-links {
+      display: none;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--gray-700);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--orange-500);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue-600); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .header-cta {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+      z-index: 1100;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--blue-800);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 360px;
+      height: 100vh;
+      background: var(--white);
+      z-index: 1050;
+      padding: 80px 32px 32px;
+      transition: right var(--transition);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    }
+    .mobile-nav.active { right: 0; }
+    .mobile-nav a {
+      display: block;
+      padding: 16px 0;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--gray-800);
+      border-bottom: 1px solid var(--gray-100);
+      transition: color var(--transition), padding-left var(--transition);
+    }
+    .mobile-nav a:hover {
+      color: var(--blue-600);
+      padding-left: 8px;
+    }
+    .mobile-nav .mobile-cta {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1040;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(249,115,22,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249,115,22,0.5);
+    }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--blue-800);
+      border: 2px solid var(--gray-200);
+    }
+    .btn-secondary:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-600);
+      transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline-white:hover {
+      background: var(--white);
+      color: var(--blue-800);
+      transform: translateY(-2px);
+    }
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 50%, var(--blue-600) 100%);
+      color: var(--white);
+      padding: 60px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(96,165,250,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      color: var(--orange-400);
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--orange-400), var(--orange-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 540px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .hero-stat {
+      text-align: center;
+      padding: 16px 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+    }
+    .hero-stat .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--orange-400);
+      display: block;
+    }
+    .hero-stat .label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ===== EMERGENCY BANNER ===== */
+    .emergency-banner {
+      background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
+      color: var(--white);
+      text-align: center;
+      padding: 16px 20px;
+    }
+    .emergency-banner p {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .emergency-banner a {
+      color: var(--white);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    /* ===== SECTION STYLES ===== */
+    .section {
+      padding: 64px 0;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-600);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 1.0625rem;
+      color: var(--gray-500);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--gray-50); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-500), var(--orange-500));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-icon.blue {
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+    .service-icon.orange {
+      background: var(--orange-100);
+      color: var(--orange-600);
+    }
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--blue-900);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.9375rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .why-card {
+      display: flex;
+      gap: 16px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-100);
+      background: var(--white);
+      transition: all var(--transition);
+    }
+    .why-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-100);
+    }
+    .why-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.25rem;
+    }
+    .why-card h3 {
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--blue-900);
+      margin-bottom: 6px;
+    }
+    .why-card p {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      background: var(--blue-900);
+      color: var(--white);
+    }
+    .testimonials .section-label { color: var(--orange-400); }
+    .testimonials .section-title { color: var(--white); }
+    .testimonials .section-subtitle { color: rgba(255,255,255,0.6); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      backdrop-filter: blur(10px);
+      transition: all var(--transition);
+    }
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    .testimonial-stars {
+      color: var(--orange-400);
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 2px;
+    }
+    .testimonial-card blockquote {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-500), var(--orange-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--white);
+    }
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .testimonial-role {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ===== SERVICE AREA ===== */
+    .service-area { background: var(--gray-50); }
+    .area-content {
+      text-align: center;
+    }
+    .area-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin-bottom: 24px;
+    }
+    .area-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .area-tag {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      transition: all var(--transition);
+    }
+    .area-tag:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 64px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta .container { position: relative; z-index: 1; }
+    .cta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .cta p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.0625rem;
+      max-width: 540px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .cta-phone {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .cta-phone a {
+      color: var(--orange-400);
+      transition: color var(--transition);
+    }
+    .cta-phone a:hover { color: var(--orange-500); }
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact { background: var(--white); }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .contact-info-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .contact-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-100);
+    }
+    .contact-info-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+    }
+    .contact-info-card h4 {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--blue-900);
+      margin-bottom: 4px;
+    }
+    .contact-info-card p {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+    }
+    .contact-info-card a {
+      color: var(--blue-600);
+      font-weight: 500;
+    }
+    .contact-form {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+    }
+    .contact-form h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--blue-900);
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--blue-900);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 1.125rem;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--orange-500);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      padding: 6px 0;
+      font-size: 0.875rem;
+      transition: color var(--transition), padding-left var(--transition);
+    }
+    .footer-col a:hover {
+      color: var(--orange-400);
+      padding-left: 4px;
+    }
+    .footer-col p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+    .footer-col .license {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      margin-top: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.8125rem;
+    }
+    .footer-bottom a {
+      color: var(--orange-400);
+      transition: color var(--transition);
+    }
+    .footer-bottom a:hover { color: var(--orange-500); }
+
+    /* ===== FISHTOWN BADGE ===== */
+    .fishtown-credit {
+      text-align: center;
+      padding: 16px 0;
+      background: var(--blue-900);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .fishtown-credit a {
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .fishtown-credit a:hover {
+      color: var(--orange-400);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 480px) {
+      .hero-buttons { flex-direction: row; }
+      .cta-buttons { flex-direction: row; justify-content: center; }
+      .form-row { grid-template-columns: 1fr 1fr; }
+      .contact-info-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-us-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+      .section { padding: 80px 0; }
+      .hero { padding: 80px 0 100px; }
+      .hero h1 { font-size: 3rem; }
+      .hero-stat .number { font-size: 2.25rem; }
+      .section-title { font-size: 2.5rem; }
+      .cta h2 { font-size: 2.5rem; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .hamburger { display: none; }
+      .nav-links { display: flex; }
+      .header-cta { display: inline-flex; }
+
+      .hero { padding: 100px 0 120px; }
+      .hero h1 { font-size: 3.5rem; }
+      .hero p { font-size: 1.125rem; }
+      .hero-stats { gap: 24px; }
+      .hero-stat .number { font-size: 2.5rem; }
+
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-wrapper { grid-template-columns: 1fr 1.2fr; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+    }
+
+    @media (min-width: 1200px) {
+      .section-title { font-size: 2.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span><i class="bi bi-geo-alt-fill"></i> Scranton, PA</span>
+        <span class="top-bar-divider" style="display:none;"></span>
+        <span style="display:none;" class="top-bar-hours"><i class="bi bi-clock"></i> 24/7 Emergency Service</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="tel:5703435193"><i class="bi bi-telephone-fill"></i> (570) 343-5193</a>
+        <a href="https://www.facebook.com/picahvac/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="bi bi-thermometer-half"></i></div>
+        PICA <span>HVAC</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#service-area">Areas</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:5703435193" class="btn btn-primary btn-sm header-cta">
+        <i class="bi bi-telephone-fill"></i> (570) 343-5193
+      </a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#why-us" class="mobile-nav-link">Why Choose Us</a>
+    <a href="#testimonials" class="mobile-nav-link">Reviews</a>
+    <a href="#service-area" class="mobile-nav-link">Service Areas</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <div class="mobile-cta">
+      <a href="tel:5703435193" class="btn btn-primary">
+        <i class="bi bi-telephone-fill"></i> (570) 343-5193
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="bi bi-shield-check"></i> Licensed &amp; Certified &mdash; PA #PA091929
+      </div>
+      <h1>
+        Your Trusted<br>
+        <span class="highlight">Heating &amp; Cooling</span><br>
+        Experts in Scranton
+      </h1>
+      <p>
+        From emergency repairs to full system installations, PICA HVAC has been keeping Scranton families comfortable for years. Available 24/7 &mdash; because your comfort can't wait.
+      </p>
+      <div class="hero-buttons">
+        <a href="tel:5703435193" class="btn btn-primary">
+          <i class="bi bi-telephone-fill"></i> Call Now &mdash; (570) 343-5193
+        </a>
+        <a href="#services" class="btn btn-outline-white">
+          <i class="bi bi-arrow-down-circle"></i> View Our Services
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="number">24/7</span>
+          <span class="label">Emergency Service</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">100%</span>
+          <span class="label">Licensed &amp; Insured</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">#1</span>
+          <span class="label">Rated in Scranton</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMERGENCY BANNER ===== -->
+  <div class="emergency-banner">
+    <p>
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      Need emergency HVAC service? We're available 24/7!
+      <a href="tel:5703435193">Call (570) 343-5193</a>
+    </p>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label"><i class="bi bi-gear-fill"></i> What We Do</div>
+        <h2 class="section-title">Our Professional Services</h2>
+        <p class="section-subtitle">
+          Comprehensive HVAC, heating, and plumbing solutions for homes and businesses throughout the Scranton area.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon orange"><i class="bi bi-fire"></i></div>
+          <h3>Boiler Repair &amp; Installation</h3>
+          <p>Expert boiler services to keep your home warm all winter long. From emergency repairs to full installations, we've got you covered.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon blue"><i class="bi bi-snow"></i></div>
+          <h3>Air Conditioning Service</h3>
+          <p>Stay cool with our professional AC repair, maintenance, and installation services. Fast response times guaranteed.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon orange"><i class="bi bi-droplet-fill"></i></div>
+          <h3>Water Heater Services</h3>
+          <p>Water heater repair and installation by certified professionals. We work with all major brands and models.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon blue"><i class="bi bi-wind"></i></div>
+          <h3>AC Installation</h3>
+          <p>New air conditioning system installation with expert sizing, selection, and setup for optimal home comfort and efficiency.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon orange"><i class="bi bi-wrench-adjustable"></i></div>
+          <h3>Backflow Testing</h3>
+          <p>Certified backflow prevention testing and installation to protect your water supply and ensure code compliance.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon blue"><i class="bi bi-clock-history"></i></div>
+          <h3>24/7 Emergency Repairs</h3>
+          <p>HVAC emergencies don't wait &mdash; neither do we. Our expert team is available around the clock, 365 days a year.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section" id="why-us">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label"><i class="bi bi-trophy-fill"></i> Why Pica HVAC</div>
+        <h2 class="section-title">Why Scranton Trusts Us</h2>
+        <p class="section-subtitle">
+          We're not just another HVAC company &mdash; we're your neighbors, dedicated to keeping your family comfortable.
+        </p>
+      </div>
+      <div class="why-us-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div>
+            <h3>Fast Response Times</h3>
+            <p>We arrive quickly because we know how urgent comfort issues can be. Most calls answered within the hour.</p>
+          </div>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <div>
+            <h3>Licensed &amp; Certified</h3>
+            <p>Fully licensed in Pennsylvania (PA #PA091929) with certified technicians you can trust in your home.</p>
+          </div>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="bi bi-calendar-check-fill"></i></div>
+          <div>
+            <h3>Flexible Scheduling</h3>
+            <p>We work around YOUR schedule, not the other way around. Evenings and weekends available.</p>
+          </div>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="bi bi-heart-fill"></i></div>
+          <div>
+            <h3>Community-Focused</h3>
+            <p>PICA HVAC is a household name in Scranton. We take pride in every job and treat every home like our own.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label"><i class="bi bi-star-fill"></i> Customer Reviews</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Don't just take our word for it &mdash; hear from the Scranton families we've helped.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <blockquote>&ldquo;The ONLY number I think of when I think of PICA HVAC is #1. They are absolutely the best in the area.&rdquo;</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RK</div>
+            <div>
+              <div class="testimonial-name">Robert K.</div>
+              <div class="testimonial-role">Scranton Homeowner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <blockquote>&ldquo;Very friendly and they work around your schedule! Couldn't have asked for a better experience from start to finish.&rdquo;</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MK</div>
+            <div>
+              <div class="testimonial-name">Melissa K.</div>
+              <div class="testimonial-role">Loyal Customer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <blockquote>&ldquo;Quick and reliable service! Every time I call, they deliver. Professional and courteous staff all around.&rdquo;</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SS</div>
+            <div>
+              <div class="testimonial-name">Sarah S.</div>
+              <div class="testimonial-role">Repeat Customer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <blockquote>&ldquo;Had to have our furnace serviced today. They were here in less than an hour and did a great job. Highly recommend!&rdquo;</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JB</div>
+            <div>
+              <div class="testimonial-name">Jim B.</div>
+              <div class="testimonial-role">Scranton Homeowner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICE AREA ===== -->
+  <section class="section service-area" id="service-area">
+    <div class="container">
+      <div class="area-content fade-in">
+        <div class="section-label"><i class="bi bi-geo-alt-fill"></i> Service Area</div>
+        <h2 class="section-title">Proudly Serving the Greater Scranton Area</h2>
+        <p class="section-subtitle" style="margin: 0 auto;">
+          Our team is proud to serve Scranton and the surrounding Northeastern Pennsylvania communities.
+        </p>
+        <div class="area-badge" style="margin-top: 32px;">
+          <i class="bi bi-geo-alt-fill"></i> Scranton, PA &amp; Surrounding Areas
+        </div>
+        <div class="area-list">
+          <span class="area-tag">Scranton</span>
+          <span class="area-tag">Dunmore</span>
+          <span class="area-tag">Clarks Summit</span>
+          <span class="area-tag">Old Forge</span>
+          <span class="area-tag">Dickson City</span>
+          <span class="area-tag">Moosic</span>
+          <span class="area-tag">Taylor</span>
+          <span class="area-tag">Throop</span>
+          <span class="area-tag">Carbondale</span>
+          <span class="area-tag">Archbald</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container fade-in">
+      <h2>Ready for Reliable HVAC Service?</h2>
+      <p>Don't wait until your system breaks down. Call PICA HVAC today for fast, friendly, and professional service.</p>
+      <div class="cta-phone">
+        <i class="bi bi-telephone-fill"></i>
+        <a href="tel:5703435193">(570) 343-5193</a>
+      </div>
+      <div class="cta-buttons">
+        <a href="tel:5703435193" class="btn btn-primary">
+          <i class="bi bi-telephone-fill"></i> Call Now
+        </a>
+        <a href="#contact" class="btn btn-outline-white">
+          <i class="bi bi-envelope"></i> Send a Message
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-label"><i class="bi bi-envelope-fill"></i> Get In Touch</div>
+        <h2 class="section-title">Contact PICA HVAC</h2>
+        <p class="section-subtitle">Have a question or need service? Reach out to us anytime &mdash; we're here to help.</p>
+      </div>
+      <div class="contact-wrapper fade-in">
+        <div>
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:5703435193">(570) 343-5193</a></p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+              <div>
+                <h4>Hours</h4>
+                <p>24/7 Emergency Service<br>365 Days a Year</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h4>Location</h4>
+                <p>Scranton, PA</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-info-icon"><i class="bi bi-facebook"></i></div>
+              <div>
+                <h4>Follow Us</h4>
+                <p><a href="https://www.facebook.com/picahvac/" target="_blank" rel="noopener">Facebook</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="John Smith" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(570) 000-0000" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="boiler-repair">Boiler Repair</option>
+                <option value="boiler-install">Boiler Installation</option>
+                <option value="ac-repair">AC Repair</option>
+                <option value="ac-install">AC Installation</option>
+                <option value="ac-service">AC Service / Maintenance</option>
+                <option value="water-heater">Water Heater Service</option>
+                <option value="backflow">Backflow Testing</option>
+                <option value="emergency">Emergency Service</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your HVAC needs..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="bi bi-send-fill"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon"><i class="bi bi-thermometer-half"></i></div>
+            PICA <span>HVAC</span>
+          </a>
+          <p>Your trusted heating, cooling, and plumbing experts in Scranton, PA. Keeping families comfortable since day one.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/picahvac/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Boiler Repair &amp; Install</a>
+          <a href="#services">AC Repair &amp; Service</a>
+          <a href="#services">AC Installation</a>
+          <a href="#services">Water Heater Service</a>
+          <a href="#services">Backflow Testing</a>
+          <a href="#services">Emergency Repairs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#services">Our Services</a>
+          <a href="#why-us">Why Choose Us</a>
+          <a href="#testimonials">Customer Reviews</a>
+          <a href="#service-area">Service Area</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p>
+            <i class="bi bi-geo-alt"></i> Scranton, PA<br>
+            <i class="bi bi-telephone"></i> <a href="tel:5703435193">(570) 343-5193</a><br>
+            <i class="bi bi-clock"></i> 24/7 Emergency Service
+          </p>
+          <div class="license">
+            <i class="bi bi-patch-check-fill"></i> PA License #PA091929
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 PICA HVAC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FISHTOWN CREDIT ===== -->
+  <div class="fishtown-credit">
+    <p>Sample website designed by <a href="https://fishtownwebdesign.com" target="_blank" rel="noopener">Fishtown Web Design</a></p>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.querySelector('.hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const overlay = document.getElementById('overlay');
+    const mobileLinks = document.querySelectorAll('.mobile-nav a');
+
+    function toggleNav() {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+      hamburger.setAttribute('aria-expanded', mobileNav.classList.contains('active'));
+    }
+
+    hamburger.addEventListener('click', toggleNav);
+    overlay.addEventListener('click', toggleNav);
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      if (mobileNav.classList.contains('active')) toggleNav();
+    }));
+
+    // Scroll animations
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Form handling
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Message Sent!';
+      btn.style.background = '#16a34a';
+      btn.style.boxShadow = '0 4px 14px rgba(22,163,74,0.4)';
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // Header shadow on scroll
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.12)';
+      } else {
+        header.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)';
+      }
+    });
+  </script>
+
+</body>
+</html>
